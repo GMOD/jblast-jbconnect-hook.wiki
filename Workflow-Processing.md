@@ -28,7 +28,7 @@ I make a presumption, here, that all tool steps must complete successfully, but 
 
 ### Notes
 
-* The framework can generally handle concurrent workflows.
+* Theoretically, with this framework model, we can generally handle concurrent workflow execution.
 
 * I've also implemented a simulation workflow.  This workflow replaces the Blastn tool with a simulation tool that produces a pre-spun blastxml to make testing quicker and easier.
 
