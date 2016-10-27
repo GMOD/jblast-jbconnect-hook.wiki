@@ -15,11 +15,6 @@ Galaxy v16.07 https://github.com/galaxyproject/galaxy
 The plugin is installed in the /plugins directory.
 Follow the instructions here to install....
 
-## Models
-
-## REST API
-
-## Events (sails.io)
 
 
 
