@@ -8,7 +8,7 @@ The workflow processing begins with the /jbapi/workflowsubmit API.  The client p
 
 2. the file is imported to Galaxy into the JBlast History.
 
-3. the client specified workflow is "launched", given the imported file.
+3. the client-specified workflow is "launched", given the imported file.
 
 4. the server now falls into a workflow monitor `monitorWorkflow()`, where it periodically polls the workflow's history entries.  The sample workflows contains 4-5 steps but there can handle any number of steps.  The workflow monitor watches until all steps have been complete with an "ok" galaxy status, being generally agnostic to what each tool is doing.  However, if any of the steps fail, the workflow job will be considered failed.
 
