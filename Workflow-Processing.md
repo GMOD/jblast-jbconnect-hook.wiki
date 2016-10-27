@@ -1,5 +1,7 @@
 The workflow processing begins with the /jbapi/workflowsubmit API.  The client passes the region sequence to this API and this immediately launches a galaxy-workflow-watch kue job.
 
+During the entire operation, a Kue job will contain the results of each stage (job type: galaxy-workflow-watch), in addition to the Galaxy JBlast History.
+
 ### Operational sequence:
 
 (index.js - the main hook code)
