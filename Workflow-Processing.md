@@ -14,7 +14,7 @@ The workflow processing begins with the /jbapi/workflowsubmit API.  The client p
 
 4. the server now falls into a workflow monitor `monitorWorkflow()`, where it periodically polls the workflow's history entries.  The sample workflows contains 4-5 steps but there can handle any number of steps.  The workflow monitor watches until all steps have been complete with an "ok" galaxy status, being generally agnostic to what each tool is doing.  However, if any of the steps fail, the workflow job will be considered failed.
 
-I make a presumption, here, that all tool steps must complete successfully, but it's conceivable that in complex workflows, not all steps would be successful and indeed some steps may follow conditional paths.  I don't have any handling for this.
+I make a presumption, here, that all tool steps must complete successfully, but it's conceivable that in complex workflows, not all steps would necessarily be successful and indeed some steps may follow conditional paths.  I don't have any handling for this.
 
 (postAction.js)
 
