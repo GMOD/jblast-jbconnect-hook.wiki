@@ -1,5 +1,3 @@
-# Workflow Processing
-
 The workflow processing begins with the /jbapi/workflowsubmit API.  The client passes the region sequence to this API and this immediately launches a galaxy-workflow-watch kue job.
 
 ### Operational sequence:
