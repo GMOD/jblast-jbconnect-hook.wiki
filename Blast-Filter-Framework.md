@@ -15,6 +15,17 @@ The resulting track config created in trackList.json looks something like this:
   "filterSettings": "jblastdata/304_f0687981677a67ee_filtersettings.json",
 }
 ```
+**Location of result files:** `../\<data directory>/\<jblastdata>`
+
+Note the `baseURL` is / and `urlTemplate` is URI.
+
+The content is served from a cached file named \<asset>.gff3.  
+
+The `label` is also referred to as the "asset" or "asset key".  
+
+Note also, the `filterSettings`.  This is the file where the filter settings are stored.
+
+`storeCache:false` tells jbrowse not to cache the features of the track.
 
 Selecting the track from the track selector yields something like this display:
 ![](http://rooby.me/jblastfiles/ice_screenshot_20161212-205528.png)
@@ -23,3 +34,12 @@ The hit results in the results track are displayed as features, with the strand 
 
 ## Multiple Selected Hit Result Tracks
 
+If multiple hit result tracks are displayed, the filter panel that appears will be that of the track that was last in focus.  The track that is in focus is the last track that was clicked.
+
+## Operational Flow of Filter Action
+
+When a filter slider is moved and released
+* the changed parameter is sent to the server with a `/jbapi/setfilter` REST call.
+* based on the new filter settings, the server generates a new GFF3 file.  This becomes the cache file for the track.
+* the client(s) are notified of that the particular track has changed via socket.io, message: `track-update`
+* the `track-update` event handler then calls `browser.trackReplace`, which redraws the track.
