@@ -63,6 +63,7 @@ The hit results in the results track are displayed as features, with the strand 
    }
 }
 ```
+The file is generated upon completion of the workflow in filter.js.  The REST API /jbapi/setfilter modifies it.
 Note: in the current implementation the `items` and `type` are ignored
 
 ## Multiple Selected Hit Result Tracks
