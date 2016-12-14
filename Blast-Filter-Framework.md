@@ -32,6 +32,39 @@ Selecting the track from the track selector yields something like this display:
 
 The hit results in the results track are displayed as features, with the strand being that of the of the hit organism.
 
+## Filter Settings File
+\<asset>_filterSettings.json - this file stores the current filter settings for a given asset.
+```
+{
+   items: ["score", "evalue", "identity", "gaps"],
+   "score":{
+      "type":"abs",
+      "min":58,
+      "max":593,
+      "val":483
+   },
+   "evalue":{
+      "type":"exp",
+      "min":-164.2246437232114,
+      "max":-3.535684861138325,
+      "val":-3.5356837232113776
+   },
+   "identity":{
+      "type":"pct",
+      "min":78,
+      "max":100,
+      "val":80
+   },
+   "gaps":{
+      "type":"pct",
+      "min":0,
+      "max":13,
+      "val":12.35
+   }
+}
+```
+Note: in the current implementation the `items` and `type` are ignored
+
 ## Multiple Selected Hit Result Tracks
 
 If multiple hit result tracks are displayed, the filter panel that appears will be that of the track that was last in focus.  The track that is in focus is the last track that was clicked.
