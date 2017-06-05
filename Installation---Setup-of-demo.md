@@ -1,17 +1,17 @@
 ## Install the following in separate directiries
-*Install galaxy*
+Install galaxy
 ```
 git clone https://github.com/galaxyproject/galaxy.git
 cd galaxy
 sh run.sh
 ```
-*Install JBrowse*
+Install JBrowse
 ```
 git clone https://github.com/GMOD/jbrowse.git
 cd jbrowse
 ./setup.sh
 ```
-*Install JBrowse Server*
+Install JBrowse Server
 ```
 git clone https://github.com/GMOD/jbserver.git
 npm install
@@ -19,20 +19,23 @@ npm install bower -g
 cd jbserver
 ./setup.sh
 ```
-Install jblast
-`cd jbserver`
-`npm install jbh-jblast`
+## Install JBlast
+From the jbrowse directory, install JBlast module:
+```
+cd jbserver
+npm install jbh-jblast
+```
 
-Launch Galaxy Server
-`Sh run.sh`
+## Prepare Galaxy for JBlast
+Launch Galaxy
+```
+sh run.sh
+```
+Galaxy URL: `http://localhost:8080`
+* Register a new user (*Menu: Login or Register --> Register*)
+* Generate and API key (*Menu: User-->Preferences-->Manage API Key, Create New Key*)
 
-Galaxy URL: http://localhost:8080
-* Register a new user (Menu: Login or Register --> Register)
-* Login
-* Generate and API key (Menu: User-->Preferences-->Manage API Key, Create New Key)
-
-Edit config.js, referencing jbrowse path, galaxy path and galaxy API key.
-Edit config.js add paths:
+From the jbrowse directory, edit config.js. Add add the Galaxy & JBrowse paths, and Galaxy API key:
 ```
 	module.exports = {
 	  jbrowse: {
@@ -45,11 +48,16 @@ Edit config.js add paths:
 	}
 ```
 
-`./jbutil --setupdata`
-`./jbutil --blastdbpath <path to blast database>`
-
-Edit the galaxy.ini file in the galaxy/config directory to add make the user an admin.
-`admin_users = billybob@gmail.com`
+From the jbrowse directory:
+```
+./jbutil --setuptools`
+./jbutil --blastdbpath <path to blast database>`
+```
+### Make the user an Admin
+Using the user email that was initially created, edit the galaxy.ini file in the galaxy/config directory. Add the following line:
+```
+admin_users = billybob@gmail.com
+```
 
 Restart galaxy server (sh run.sh)
 
