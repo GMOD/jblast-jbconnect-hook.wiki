@@ -3,6 +3,7 @@ Install galaxy
 ```
 git clone https://github.com/galaxyproject/galaxy.git
 cd galaxy
+git checkout tags/v17.05
 sh run.sh
 ```
 Install JBrowse
@@ -35,6 +36,7 @@ Galaxy URL: `http://localhost:8080`
 * Register a new user (*Menu: Login or Register --> Register*)
 * Generate and API key (*Menu: User-->Preferences-->Manage API Key, Create New Key*)
 
+### Modify config.js
 From the jbrowse directory, edit config.js. Add add the Galaxy & JBrowse paths, and Galaxy API key:
 ```
 	module.exports = {
@@ -48,15 +50,26 @@ From the jbrowse directory, edit config.js. Add add the Galaxy & JBrowse paths, 
 	}
 ```
 
-From the jbrowse directory:
+Run this from the jbrowse directory:
 ```
 ./jbutil --setuptools`
-./jbutil --blastdbpath <path to blast database>`
 ```
-### Make the user an Admin
+
+### Give the user Admin privilages
 Using the user email that was initially created, edit the galaxy.ini file in the galaxy/config directory. Add the following line:
 ```
 admin_users = billybob@gmail.com
+```
+### Prepare BLAST Database
+* A sample blast database (HTGS) at: https://berkeley.box.com/s/t5vqmgpnvc3g48m9lmjwe437s7i3fdna
+* Download and unpack this (about 6GB)
+* Setup database path `./sbutil --blastdbpath <path>` (this will require restarting Galaxy to take effect)
+* For reference, more stock blast databases can be found here: `ftp://ftp.ncbi.nlm.nih.gov/blast/db/`
+
+
+From the jbrowse directory:
+```
+./jbutil --blastdbpath <path to blast database>`
 ```
 
 Restart galaxy server (sh run.sh)
@@ -64,12 +77,6 @@ Restart galaxy server (sh run.sh)
 This setups up galaxy with galaxy.ini, and Jblast simulation tools, creates Jblast Tools in the Galaxy sidebar.
 `npm install jblast-simtool -g`
 `./jbutil --setuptools`
-
-## Prepare BLAST Database
-* A sample blast database (HTGS) at: https://berkeley.box.com/s/t5vqmgpnvc3g48m9lmjwe437s7i3fdna
-* Download and unpack this (about 6GB)
-* Setup database path `./sbutil --blastdbpath <path>` (this will require restarting Galaxy to take effect)
-* For reference, more stock blast databases can be found here: `ftp://ftp.ncbi.nlm.nih.gov/blast/db/`
 
 Restart Galaxy
 
