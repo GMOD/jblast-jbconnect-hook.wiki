@@ -1,21 +1,24 @@
-Blast Database can be found here.
-`ftp://ftp.ncbi.nlm.nih.gov/blast/db/`
-
-However, this is a prepared HTGS blast database (about 6GB) that can be use for demo purposes.
-`https://berkeley.box.com/s/t5vqmgpnvc3g48m9lmjwe437s7i3fdna`
-
-Install galaxy
-`git clone https://github.com/galaxyproject/galaxy.git`
-
-Install jbrowse
-`git clone https://github.com/GMOD/jbrowse.git`
-
-Install jbserver
-`Git clone https://github.com/GMOD/jbserver.git`
-`npm install bower -g`
-`cd jbserver`
-`./setup.sh`
-
+## Install the following in separate directiries
+*Install galaxy*
+```
+git clone https://github.com/galaxyproject/galaxy.git
+cd galaxy
+sh run.sh
+```
+*Install JBrowse*
+```
+git clone https://github.com/GMOD/jbrowse.git
+cd jbrowse
+./setup.sh
+```
+*Install JBrowse Server*
+```
+git clone https://github.com/GMOD/jbserver.git
+npm install
+npm install bower -g
+cd jbserver
+./setup.sh
+```
 Install jblast
 `cd jbserver`
 `npm install jbh-jblast`
@@ -54,8 +57,11 @@ This setups up galaxy with galaxy.ini, and Jblast simulation tools, creates Jbla
 `npm install jblast-simtool -g`
 `./jbutil --setuptools`
 
-Setup database path
-`./sbutil --blastdbpath <path>`
+## Prepare BLAST Database
+* A sample blast database (HTGS) at: https://berkeley.box.com/s/t5vqmgpnvc3g48m9lmjwe437s7i3fdna
+* Download and unpack this (about 6GB)
+* Setup database path `./sbutil --blastdbpath <path>` (this will require restarting Galaxy to take effect)
+* For reference, more stock blast databases can be found here: `ftp://ftp.ncbi.nlm.nih.gov/blast/db/`
 
 Restart Galaxy
 
