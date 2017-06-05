@@ -49,7 +49,7 @@ Edit config.js add paths:
 `./jbutil --blastdbpath <path to blast database>`
 
 Edit the galaxy.ini file in the galaxy/config directory to add make the user an admin.
-`admin_users = ericiam@berkeley.edu`
+`admin_users = billybob@gmail.com`
 
 Restart galaxy server (sh run.sh)
 
