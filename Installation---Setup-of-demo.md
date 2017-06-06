@@ -89,10 +89,16 @@ From the jbrowse directory:
 
 # Setup Sample Data
 ```
-./jbutil --setupworkflows (optional - for demos)`
+./jbutil --setupdata
+
+./jbutil --setupworkflows`
 
 ./jbutil --setupindex`
 
-./jbutil --setuphistory (optional)`
 ```
+### Start JBServer
+```
+sails lift
+```
+Start JBrowse from a web browser: `https://localhost:1337/jbrowse`
 
