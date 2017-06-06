@@ -4,7 +4,7 @@ Install galaxy
 git clone https://github.com/galaxyproject/galaxy.git
 cd galaxy
 git checkout tags/v17.05
-sh run.sh
+sh run.sh (first time doing this will take a while)
 ```
 Install JBrowse
 ```
@@ -28,13 +28,14 @@ npm install jbh-jblast
 ```
 
 ## Prepare Galaxy for JBlast
-Launch Galaxy
-```
-sh run.sh
-```
+Launch Galaxy `sh run.sh`
 Galaxy URL: `http://localhost:8080`
-* Register a new user (*Menu: Login or Register --> Register*)
-* Generate and API key (*Menu: User-->Preferences-->Manage API Key, Create New Key*)
+
+### Create A New User
+Register a new user (*Menu: Login or Register --> Register*)
+
+### Create a Galaxy API key
+Generate and API key (**Menu:** *User-->Preferences-->Manage API Key, Create New Key*)
 
 ### Modify config.js
 From the jbrowse directory, edit config.js. Add add the Galaxy & JBrowse paths, and Galaxy API key:
@@ -50,10 +51,22 @@ From the jbrowse directory, edit config.js. Add add the Galaxy & JBrowse paths, 
 	}
 ```
 
+### Setup Galaxy Tools
 Run this from the jbrowse directory:
 ```
 ./jbutil --setuptools`
+npm install -g jblast-simtools
 ```
+**Restart Galaxy** (^C from shell, then `sh run.sh`)
+### Setup NCBI Blast tools from Galaxy Toolshed
+1. Menu: Admin
+2. Search ToolShed..., in the main panel click "Galaxy Main Tool Shed"
+3. type "ncbi blast", this will find a list of tools
+4. select "ncbi_blast_plus" and then click "Install to Galaxy"
+5. When it asks for "Add new tool panel" enter "NCBI Blast +"
+* You may have to do steps 1-5 several times to complete the installation of all the dependencies. (maybe up to 5 times, for some reason.) 
+
+
 
 ### Give the user Admin privilages
 Using the user email that was initially created, edit the galaxy.ini file in the galaxy/config directory. Add the following line:
