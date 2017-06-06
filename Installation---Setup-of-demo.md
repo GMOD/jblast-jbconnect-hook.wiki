@@ -1,4 +1,4 @@
-## Install the following in separate directiries
+# Install the following in separate directiries
 Install galaxy
 ```
 git clone https://github.com/galaxyproject/galaxy.git
@@ -27,7 +27,7 @@ cd jbserver
 npm install jbh-jblast
 ```
 
-## Prepare Galaxy for JBlast
+# Prepare Galaxy for JBlast
 Launch Galaxy `sh run.sh`
 Galaxy URL: `http://localhost:8080`
 
@@ -57,17 +57,6 @@ Run this from the jbrowse directory:
 ./jbutil --setuptools`
 npm install -g jblast-simtools
 ```
-**Restart Galaxy** (^C from shell, then `sh run.sh`)
-### Setup NCBI Blast tools from Galaxy Toolshed
-1. Menu: Admin
-2. Search ToolShed..., in the main panel click "Galaxy Main Tool Shed"
-3. type "ncbi blast", this will find a list of tools
-4. select "ncbi_blast_plus" and then click "Install to Galaxy"
-5. When it asks for "Add new tool panel" enter "NCBI Blast +"
-* You may have to do steps 1-5 several times to complete the installation of all the dependencies. (maybe up to 5 times, for some reason.) 
-
-
-
 ### Give the user Admin privilages
 Using the user email that was initially created, edit the galaxy.ini file in the galaxy/config directory. Add the following line:
 ```
@@ -79,11 +68,20 @@ admin_users = billybob@gmail.com
 * Setup database path `./sbutil --blastdbpath <path>` (this will require restarting Galaxy to take effect)
 * For reference, more stock blast databases can be found here: `ftp://ftp.ncbi.nlm.nih.gov/blast/db/`
 
-
 From the jbrowse directory:
 ```
 ./jbutil --blastdbpath <path to blast database>`
 ```
+
+**Restart Galaxy** (^C from shell, then `sh run.sh`)
+### Setup NCBI Blast tools from Galaxy Toolshed
+1. Menu: Admin
+2. Search ToolShed..., in the main panel click "Galaxy Main Tool Shed"
+3. type "ncbi blast", this will find a list of tools
+4. select "ncbi_blast_plus" and then click "Install to Galaxy"
+5. When it asks for "Add new tool panel" enter "NCBI Blast +"
+* You may have to do steps 1-5 several times to complete the installation of all the dependencies. (maybe up to 5 times, for some reason.) 
+
 
 Restart galaxy server (sh run.sh)
 
