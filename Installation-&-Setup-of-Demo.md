@@ -15,10 +15,11 @@ cd jbrowse
 ### Install JBrowse Server
 ```
 git clone https://github.com/GMOD/jbserver.git
+cd jbserver
 npm install
 npm install bower -g
-cd jbserver
-./setup.sh
+yum install redis
+redis-server (starts redis service)
 ```
 ### Install JBlast
 From the jbrowse directory, install JBlast module:
